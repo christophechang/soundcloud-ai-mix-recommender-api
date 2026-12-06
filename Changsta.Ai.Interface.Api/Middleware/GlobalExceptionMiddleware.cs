@@ -1,8 +1,10 @@
 ﻿using System;
+using System.ClientModel;
 using System.Collections.Generic;
 using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Azure;
 using Changsta.Ai.Interface.Api.Errors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -92,8 +94,29 @@ namespace Changsta.Ai.Interface.Api.Middleware
                 return StatusCodes.Status503ServiceUnavailable;
             }
 
+            // OpenAI (ClientResultException) and Azure Storage (RequestFailedException) failures are
+            // only "unavailable" when the upstream is: throttled, timed out, erroring or unreachable.
+            // Other statuses (a storage 403 or 404, an OpenAI 400 or 401) are our bug or misconfiguration
+            // and stay 500 so they are not hidden behind a retryable status.
+            if (ex is ClientResultException clientResult && IsTransientUpstreamStatus(clientResult.Status))
+            {
+                return StatusCodes.Status503ServiceUnavailable;
+            }
+
+            if (ex is RequestFailedException requestFailed && IsTransientUpstreamStatus(requestFailed.Status))
+            {
+                return StatusCodes.Status503ServiceUnavailable;
+            }
+
             return StatusCodes.Status500InternalServerError;
         }
+
+        // Status 0 means no response was received (connection or transport failure).
+        private static bool IsTransientUpstreamStatus(int status) =>
+            status == 0
+            || status == StatusCodes.Status408RequestTimeout
+            || status == StatusCodes.Status429TooManyRequests
+            || status >= StatusCodes.Status500InternalServerError;
 
         private static string GetSafeMessage(int statusCode)
         {
