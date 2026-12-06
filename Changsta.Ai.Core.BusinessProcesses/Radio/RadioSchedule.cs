@@ -4,8 +4,8 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
 {
     internal sealed class RadioSchedule
     {
-        required internal System.DateOnly ScheduleDate { get; init; }
+        internal required System.DateOnly ScheduleDate { get; init; }
 
-        required internal IReadOnlyDictionary<string, IReadOnlyList<RadioScheduledSlot>> StationSlots { get; init; }
+        internal required IReadOnlyDictionary<string, IReadOnlyList<RadioScheduledSlot>> StationSlots { get; init; }
     }
 }

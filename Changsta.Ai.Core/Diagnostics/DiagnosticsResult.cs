@@ -5,9 +5,9 @@ namespace Changsta.Ai.Core.Diagnostics
 {
     public sealed class DiagnosticsResult
     {
-        required public DateTimeOffset GeneratedAt { get; init; }
+        public required DateTimeOffset GeneratedAt { get; init; }
 
-        required public int WindowHours { get; init; }
+        public required int WindowHours { get; init; }
 
         public IReadOnlyList<DiagnosticsRequest> Requests { get; init; } = Array.Empty<DiagnosticsRequest>();
 

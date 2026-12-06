@@ -1,0 +1,38 @@
+# .github/actions/appservice-settings/action.yml
+# The App Service settings every deploy workflow applies. Callers pass their own
+# environment's secrets as inputs, so values stay masked and the calling job keeps its
+# `environment:` (environment secrets are only readable there).
+name: Set App Service settings
+description: Applies the API's App Service app settings for one environment.
+
+inputs:
+  app-name:
+    description: App Service name
+    required: true
+  openai-api-key:
+    description: OpenAI__ApiKey
+    required: true
+  catalog-flush-secret:
+    description: Catalog__FlushSecret
+    required: true
+  soundcloud-client-id:
+    description: SoundCloud__ClientId
+    required: true
+  soundcloud-client-secret:
+    description: SoundCloud__ClientSecret
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Set App Service settings
+      uses: azure/appservice-settings@v1
+      with:
+        app-name: ${{ inputs.app-name }}
+        app-settings-json: |
+          [
+            { "name": "OpenAI__ApiKey",          "value": "${{ inputs.openai-api-key }}",           "slotSetting": false },
+            { "name": "Catalog__FlushSecret",     "value": "${{ inputs.catalog-flush-secret }}",     "slotSetting": false },
+            { "name": "SoundCloud__ClientId",     "value": "${{ inputs.soundcloud-client-id }}",     "slotSetting": false },
+            { "name": "SoundCloud__ClientSecret", "value": "${{ inputs.soundcloud-client-secret }}", "slotSetting": false }
+          ]

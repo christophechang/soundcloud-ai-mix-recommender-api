@@ -138,7 +138,7 @@ namespace Changsta.Ai.Infrastructure.Services.SoundCloud.Parsing
             return el.GetString() ?? string.Empty;
         }
 
-        private static (int? min, int? max) ReadBpm(JsonElement root)
+        private static (int? Min, int? Max) ReadBpm(JsonElement root)
         {
             if (!root.TryGetProperty("bpm", out var el))
             {

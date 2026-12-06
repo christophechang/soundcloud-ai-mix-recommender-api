@@ -23,7 +23,7 @@ namespace Changsta.Ai.Core.BusinessProcesses.Catalogue
             _catalogueProvider = catalogueProvider ?? throw new ArgumentNullException(nameof(catalogueProvider));
         }
 
-        public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken)
+        public async Task<bool> DeleteAsync(string slug, CancellationToken cancellationToken)
         {
             // The deleter removes the mix from the durable blob catalogue under optimistic
             // concurrency (issue #34). We then invalidate the in-memory cache so the next read
@@ -35,7 +35,7 @@ namespace Changsta.Ai.Core.BusinessProcesses.Catalogue
             // the source of truth for a mix's existence. Deletion is durable for mixes that have been
             // removed upstream (or aged out of the RSS window). Tombstones are deliberately not added
             // at this stage.
-            bool deleted = await _deleter.DeleteBySlugAsync(id, cancellationToken).ConfigureAwait(false);
+            bool deleted = await _deleter.DeleteBySlugAsync(slug, cancellationToken).ConfigureAwait(false);
 
             if (deleted)
             {

@@ -94,9 +94,9 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
 
             public string? LastIdReceived { get; private set; }
 
-            public Task<bool> DeleteBySlugAsync(string id, CancellationToken cancellationToken)
+            public Task<bool> DeleteBySlugAsync(string slug, CancellationToken cancellationToken)
             {
-                LastIdReceived = id;
+                LastIdReceived = slug;
                 return Task.FromResult(_returns);
             }
         }

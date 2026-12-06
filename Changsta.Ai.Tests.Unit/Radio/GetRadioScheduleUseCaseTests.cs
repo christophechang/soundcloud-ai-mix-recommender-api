@@ -176,7 +176,7 @@ namespace Changsta.Ai.Tests.Unit.Radio
 
             internal StubCatalogue(IReadOnlyList<Mix> mixes) => _mixes = mixes;
 
-            public Task<IReadOnlyList<Mix>> GetLatestAsync(int maxItems, CancellationToken ct)
+            public Task<IReadOnlyList<Mix>> GetLatestAsync(int maxItems, CancellationToken cancellationToken)
                 => Task.FromResult(_mixes);
         }
 

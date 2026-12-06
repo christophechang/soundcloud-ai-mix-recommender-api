@@ -10,11 +10,11 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
 
     internal sealed class RadioScheduleViolation
     {
-        required internal string StationId { get; init; }
+        internal required string StationId { get; init; }
 
-        required internal RadioScheduleRule Rule { get; init; }
+        internal required RadioScheduleRule Rule { get; init; }
 
-        required internal string Description { get; init; }
+        internal required string Description { get; init; }
 
         internal int? Hour { get; init; }
 

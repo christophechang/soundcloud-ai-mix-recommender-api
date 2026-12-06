@@ -88,7 +88,7 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
                 RecentArtists = recentArtists,
                 CrossScheduleUsedIds = crossScheduleUsed,
             };
-            List<(Mix mix, RadioSlotScore score)> candidates =
+            List<(Mix Mix, RadioSlotScore Score)> candidates =
                 ScoreAndFilter(unused, slotConfig, bpmTarget, fullCtx, MinScoreThreshold);
 
             if (candidates.Count > 0)
@@ -142,14 +142,14 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
             return MakeSlot(hour, Pick(candidates, date, stationIndex, hour), stage5Rules);
         }
 
-        private static List<(Mix mix, RadioSlotScore score)> ScoreAndFilter(
+        private static List<(Mix Mix, RadioSlotScore Score)> ScoreAndFilter(
             List<Mix> pool,
             SlotConfig slotConfig,
             int bpmTarget,
             RadioScoringContext ctx,
             double threshold)
         {
-            var result = new List<(Mix mix, RadioSlotScore score)>(pool.Count);
+            var result = new List<(Mix Mix, RadioSlotScore Score)>(pool.Count);
             foreach (Mix mix in pool)
             {
                 RadioSlotScore score = RadioSlotScorer.Score(mix, slotConfig, bpmTarget, ctx);
@@ -159,7 +159,7 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
                 }
             }
 
-            result.Sort((a, b) => b.score.Total.CompareTo(a.score.Total));
+            result.Sort((a, b) => b.Score.Total.CompareTo(a.Score.Total));
             return result;
         }
 
@@ -177,8 +177,8 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
         /// week — so variety is kept, but confined to the top <see cref="PickWindow"/> by score.
         /// </para>
         /// </summary>
-        private static (Mix mix, RadioSlotScore score) Pick(
-            List<(Mix mix, RadioSlotScore score)> candidates,
+        private static (Mix Mix, RadioSlotScore Score) Pick(
+            List<(Mix Mix, RadioSlotScore Score)> candidates,
             DateOnly date,
             int stationIndex,
             int hour)
@@ -201,37 +201,37 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
 
         private static RadioScheduledSlot MakeSlot(
             int hour,
-            (Mix mix, RadioSlotScore score) picked,
+            (Mix Mix, RadioSlotScore Score) picked,
             string[]? relaxedRules = null)
         {
             var reasons = new List<string>();
             var warnings = new List<string>();
 
-            if (picked.score.EnergyScore >= 5.0)
+            if (picked.Score.EnergyScore >= 5.0)
             {
                 reasons.Add("Strong energy match for this slot.");
             }
 
-            if (picked.score.BpmScore >= 6.0)
+            if (picked.Score.BpmScore >= 6.0)
             {
                 reasons.Add("Good BPM fit.");
             }
 
-            if (picked.score.FreshnessBonus > 0)
+            if (picked.Score.FreshnessBonus > 0)
             {
                 reasons.Add("Not used on any station today.");
             }
 
-            if (picked.score.UnknownEnergy)
+            if (picked.Score.UnknownEnergy)
             {
-                warnings.Add(picked.score.EnergyWarning!);
+                warnings.Add(picked.Score.EnergyWarning!);
             }
 
             return new RadioScheduledSlot
             {
                 Hour = hour,
-                Mix = picked.mix,
-                Score = picked.score,
+                Mix = picked.Mix,
+                Score = picked.Score,
                 AuditReasons = reasons,
                 AuditWarnings = warnings,
                 RelaxedRules = relaxedRules ?? Array.Empty<string>(),

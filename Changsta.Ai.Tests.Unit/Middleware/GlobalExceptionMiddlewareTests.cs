@@ -1,9 +1,13 @@
 using System;
+using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.IO;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Changsta.Ai.Interface.Api.Middleware;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
@@ -30,6 +34,76 @@ namespace Changsta.Ai.Tests.Unit.Middleware
             int status = await InvokeWithException(new HttpRequestException("connection refused"));
 
             status.Should().Be(StatusCodes.Status503ServiceUnavailable);
+        }
+
+        [TestCase(0)]
+        [TestCase(408)]
+        [TestCase(429)]
+        [TestCase(500)]
+        [TestCase(503)]
+        public async Task OpenAi_ClientResultException_with_transient_status_maps_to_503(int upstreamStatus)
+        {
+            int status = await InvokeWithException(OpenAiFailure(upstreamStatus));
+
+            status.Should().Be(StatusCodes.Status503ServiceUnavailable);
+        }
+
+        [TestCase(400)]
+        [TestCase(401)]
+        [TestCase(404)]
+        public async Task OpenAi_ClientResultException_with_client_error_status_maps_to_500(int upstreamStatus)
+        {
+            int status = await InvokeWithException(OpenAiFailure(upstreamStatus));
+
+            status.Should().Be(StatusCodes.Status500InternalServerError);
+        }
+
+        [TestCase(0)]
+        [TestCase(408)]
+        [TestCase(429)]
+        [TestCase(500)]
+        [TestCase(503)]
+        public async Task Azure_RequestFailedException_with_transient_status_maps_to_503(int upstreamStatus)
+        {
+            int status = await InvokeWithException(new RequestFailedException(upstreamStatus, "storage failed"));
+
+            status.Should().Be(StatusCodes.Status503ServiceUnavailable);
+        }
+
+        [TestCase(403)]
+        [TestCase(404)]
+        [TestCase(409)]
+        public async Task Azure_RequestFailedException_with_client_error_status_maps_to_500(int upstreamStatus)
+        {
+            int status = await InvokeWithException(new RequestFailedException(upstreamStatus, "storage failed"));
+
+            status.Should().Be(StatusCodes.Status500InternalServerError);
+        }
+
+        [Test]
+        public async Task AggregateException_of_unreachable_upstream_attempts_maps_to_503()
+        {
+            // The shape both SDKs throw once every retry fails without a response.
+            var thrown = new AggregateException(
+                new RequestFailedException(0, "connection refused"),
+                new RequestFailedException(0, "connection refused"),
+                OpenAiFailure(0));
+
+            int status = await InvokeWithException(thrown);
+
+            status.Should().Be(StatusCodes.Status503ServiceUnavailable);
+        }
+
+        [Test]
+        public async Task AggregateException_with_a_non_transient_inner_exception_maps_to_500()
+        {
+            var thrown = new AggregateException(
+                new RequestFailedException(0, "connection refused"),
+                new RequestFailedException(403, "forbidden"));
+
+            int status = await InvokeWithException(thrown);
+
+            status.Should().Be(StatusCodes.Status500InternalServerError);
         }
 
         [Test]
@@ -133,6 +207,12 @@ namespace Changsta.Ai.Tests.Unit.Middleware
             body.Should().NotContain("upstream refused");
         }
 
+        // Status 0 stands for "no response received", which ClientResultException reports when built without one.
+        private static ClientResultException OpenAiFailure(int upstreamStatus) =>
+            upstreamStatus == 0
+                ? new ClientResultException("openai failed")
+                : new ClientResultException("openai failed", new FakePipelineResponse(upstreamStatus));
+
         private static async Task<int> InvokeWithException(Exception thrown)
         {
             RequestDelegate next = _ => throw thrown;
@@ -190,6 +270,35 @@ namespace Changsta.Ai.Tests.Unit.Middleware
                 }
 
                 DetailFreeFallbackAttempted = true;
+            }
+        }
+
+        private sealed class FakePipelineResponse : PipelineResponse
+        {
+            private readonly int _status;
+
+            public FakePipelineResponse(int status)
+            {
+                _status = status;
+            }
+
+            public override int Status => _status;
+
+            public override string ReasonPhrase => string.Empty;
+
+            public override Stream? ContentStream { get; set; }
+
+            public override BinaryData Content => BinaryData.FromString(string.Empty);
+
+            protected override PipelineResponseHeaders HeadersCore => throw new NotSupportedException();
+
+            public override BinaryData BufferContent(CancellationToken cancellationToken = default) => Content;
+
+            public override ValueTask<BinaryData> BufferContentAsync(CancellationToken cancellationToken = default) =>
+                ValueTask.FromResult(Content);
+
+            public override void Dispose()
+            {
             }
         }
     }

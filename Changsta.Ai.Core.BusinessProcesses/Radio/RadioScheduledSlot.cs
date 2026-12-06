@@ -5,11 +5,11 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
 {
     internal sealed class RadioScheduledSlot
     {
-        required internal int Hour { get; init; }
+        internal required int Hour { get; init; }
 
-        required internal Mix Mix { get; init; }
+        internal required Mix Mix { get; init; }
 
-        required internal RadioSlotScore Score { get; init; }
+        internal required RadioSlotScore Score { get; init; }
 
         internal IReadOnlyList<string> AuditReasons { get; init; } = System.Array.Empty<string>();
 

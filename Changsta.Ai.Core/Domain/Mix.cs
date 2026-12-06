@@ -6,11 +6,11 @@ namespace Changsta.Ai.Core.Domain
 {
     public sealed record Mix
     {
-        required public string Id { get; init; }
+        public required string Id { get; init; }
 
-        required public string Title { get; init; }
+        public required string Title { get; init; }
 
-        required public string Url { get; init; }
+        public required string Url { get; init; }
 
         public string Slug => MixSlugHelper.ExtractSlug(Url);
 
@@ -24,9 +24,9 @@ namespace Changsta.Ai.Core.Domain
 
         public IReadOnlyList<Track> Tracklist { get; init; } = Array.Empty<Track>();
 
-        required public string Genre { get; init; }
+        public required string Genre { get; init; }
 
-        required public string Energy { get; init; }
+        public required string Energy { get; init; }
 
         public int? BpmMin { get; init; }
 

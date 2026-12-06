@@ -6,9 +6,9 @@ namespace Changsta.Ai.Core.Dtos
 {
     public sealed class RadioHourSlotDto
     {
-        required public int Hour { get; init; }
+        public required int Hour { get; init; }
 
-        required public Mix Mix { get; init; }
+        public required Mix Mix { get; init; }
 
         public bool IsCurrent { get; init; }
 

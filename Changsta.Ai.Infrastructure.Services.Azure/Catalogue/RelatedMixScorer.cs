@@ -160,7 +160,7 @@ namespace Changsta.Ai.Infrastructure.Services.Azure.Catalogue
             return 0;
         }
 
-        private static HashSet<(string, string)> BuildTrackSet(IReadOnlyList<Track> tracks)
+        private static HashSet<(string Artist, string Title)> BuildTrackSet(IReadOnlyList<Track> tracks)
         {
             var set = new HashSet<(string, string)>();
             foreach (Track t in tracks)
