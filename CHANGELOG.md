@@ -2,6 +2,20 @@
 
 Notable changes to the SoundCloud Mix Recommender API.
 
+## v1.71
+
+### Fixes
+
+- **503 when OpenAI or Azure Storage is unavailable.** The API answers `503` instead of `500` when OpenAI or Azure Storage is throttled (`429`), times out (`408`), errors (`5xx`) or cannot be reached, including when every SDK retry fails without a response. Client errors such as a missing or forbidden blob, or a rejected OpenAI key, stay `500` so misconfiguration is not hidden behind a retryable status.
+
+### Chores
+
+- **Dependencies.** Azure.Storage.Blobs 12.30, OpenAI 2.15, Microsoft.Extensions 10.0.15, Microsoft.OpenApi 2.13, StyleCop.Analyzers 1.3 and other minor/patch bumps; the code is updated for the new StyleCop rules (modifier order, tuple element names, inherited parameter names), with no behaviour change.
+- **Deploy workflows share one App Service settings definition.** Dev, QA and prod apply their app settings through a local composite action (`.github/actions/appservice-settings`) instead of three copies of the same block; setting names, values and secret sources are unchanged. Dependabot also scans the new action directory.
+- **Test fixtures split.** The two largest test fixtures are partial files grouped by concern; no test file exceeds 500 lines.
+
+704 tests, 0 warnings.
+
 ## v1.70
 
 ### Breaking
