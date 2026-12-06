@@ -5,15 +5,15 @@ namespace Changsta.Ai.Core.Dtos
 {
     public sealed class RadioScheduleResultDto
     {
-        required public DateTimeOffset GeneratedAtUtc { get; init; }
+        public required DateTimeOffset GeneratedAtUtc { get; init; }
 
-        required public string ScheduleDate { get; init; }
+        public required string ScheduleDate { get; init; }
 
-        required public string Timezone { get; init; }
+        public required string Timezone { get; init; }
 
-        required public int CurrentHour { get; init; }
+        public required int CurrentHour { get; init; }
 
-        required public string DefaultStationId { get; init; }
+        public required string DefaultStationId { get; init; }
 
         public IReadOnlyList<RadioStationScheduleDto> Stations { get; init; } = Array.Empty<RadioStationScheduleDto>();
 

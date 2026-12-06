@@ -2,14 +2,14 @@ namespace Changsta.Ai.Interface.Api.ViewModels
 {
     public sealed class CatalogPage<T>
     {
-        required public T[] Items { get; init; }
+        public required T[] Items { get; init; }
 
-        required public int Total { get; init; }
+        public required int Total { get; init; }
 
-        required public int Page { get; init; }
+        public required int Page { get; init; }
 
-        required public int PageSize { get; init; }
+        public required int PageSize { get; init; }
 
-        required public int TotalPages { get; init; }
+        public required int TotalPages { get; init; }
     }
 }

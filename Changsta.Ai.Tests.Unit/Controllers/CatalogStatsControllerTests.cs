@@ -51,10 +51,10 @@ namespace Changsta.Ai.Tests.Unit.Controllers
         [Test]
         public void Stats_route_is_a_literal_segment_under_api_catalog()
         {
-            var route = (RouteAttribute)System.Attribute.GetCustomAttribute(typeof(CatalogStatsController), typeof(RouteAttribute)) !;
+            var route = (RouteAttribute)System.Attribute.GetCustomAttribute(typeof(CatalogStatsController), typeof(RouteAttribute))!;
             var get = (HttpGetAttribute)System.Attribute.GetCustomAttribute(
-                typeof(CatalogStatsController).GetMethod(nameof(CatalogStatsController.GetStatsAsync)) !,
-                typeof(HttpGetAttribute)) !;
+                typeof(CatalogStatsController).GetMethod(nameof(CatalogStatsController.GetStatsAsync))!,
+                typeof(HttpGetAttribute))!;
 
             route.Template.Should().Be("api/catalog");
             get.Template.Should().Be("stats");

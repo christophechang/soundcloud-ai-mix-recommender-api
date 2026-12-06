@@ -11,7 +11,7 @@ namespace Changsta.Ai.Core.Normalization
 
             ReadOnlySpan<char> span = url.AsSpan().TrimEnd('/');
             int lastSlash = span.LastIndexOf('/');
-            return lastSlash < 0 ? string.Empty : span[(lastSlash + 1) ..].ToString();
+            return lastSlash < 0 ? string.Empty : span[(lastSlash + 1)..].ToString();
         }
     }
 }

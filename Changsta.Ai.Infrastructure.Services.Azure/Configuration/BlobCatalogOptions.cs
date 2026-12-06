@@ -8,9 +8,9 @@ namespace Changsta.Ai.Infrastructure.Services.Azure.Configuration
         /// <summary>Blob service endpoint URL (e.g. https://account.blob.core.windows.net). Used in production with Managed Identity.</summary>
         public string? ServiceEndpoint { get; init; }
 
-        required public string ContainerName { get; init; }
+        public required string ContainerName { get; init; }
 
-        required public string BlobName { get; init; }
+        public required string BlobName { get; init; }
 
         public string EnrichedMoodWeightsBlobName { get; init; } = "mood_weights_enriched.json";
     }

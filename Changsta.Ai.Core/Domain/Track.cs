@@ -4,9 +4,9 @@ namespace Changsta.Ai.Core.Domain
 {
     public sealed class Track : IEquatable<Track>
     {
-        required public string Artist { get; init; }
+        public required string Artist { get; init; }
 
-        required public string Title { get; init; }
+        public required string Title { get; init; }
 
         public int? CuePointSeconds { get; init; }
 

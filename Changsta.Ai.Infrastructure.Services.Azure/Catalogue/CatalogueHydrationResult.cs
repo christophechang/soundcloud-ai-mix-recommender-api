@@ -11,8 +11,8 @@ namespace Changsta.Ai.Infrastructure.Services.Azure.Catalogue
     /// </summary>
     internal sealed class CatalogueHydrationResult
     {
-        required public IReadOnlyList<Mix> Mixes { get; init; }
+        public required IReadOnlyList<Mix> Mixes { get; init; }
 
-        required public bool Changed { get; init; }
+        public required bool Changed { get; init; }
     }
 }

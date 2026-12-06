@@ -6,7 +6,7 @@ namespace Changsta.Ai.Core.Domain
     /// </summary>
     public sealed class MixEngagement
     {
-        required public long TrackId { get; init; }
+        public required long TrackId { get; init; }
 
         public long? Plays { get; init; }
 

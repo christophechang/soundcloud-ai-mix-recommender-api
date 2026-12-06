@@ -79,7 +79,7 @@ namespace Changsta.Ai.Core.BusinessProcesses.Radio
 
         private static void CheckCrossStationHourConflicts(RadioSchedule s, List<RadioScheduleViolation> v)
         {
-            var hourMap = new Dictionary<int, List<(string station, string mixId)>>();
+            var hourMap = new Dictionary<int, List<(string Station, string MixId)>>();
             foreach (var kvp in s.StationSlots)
             {
                 foreach (RadioScheduledSlot slot in kvp.Value)
