@@ -30,6 +30,13 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # Held until the .NET 11 upgrade (#220): Swashbuckle 11 needs Microsoft.OpenApi 3, which
+    # Microsoft.AspNetCore.OpenApi 10 does not allow. Remove these when #220 lands.
+    ignore:
+      - dependency-name: "Microsoft.OpenApi"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Swashbuckle.AspNetCore*"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions workflows, plus the local composite actions they share (Dependabot only
   # reads .github/workflows from "/", so each action directory is listed too).
