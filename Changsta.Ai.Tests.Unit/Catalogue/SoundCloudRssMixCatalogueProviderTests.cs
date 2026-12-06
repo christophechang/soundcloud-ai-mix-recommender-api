@@ -81,7 +81,7 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
         }
 
         [Test]
-        public void GetLatestAsync_throws_when_http_status_is_not_success()
+        public async Task GetLatestAsync_throws_when_http_status_is_not_success()
         {
             // Arrange
             using var httpClient = CreateHttpClient(
@@ -92,7 +92,7 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
             var sut = new SoundCloudRssMixCatalogueProvider(httpClient, RssUrl, new MemoryCache(new MemoryCacheOptions()), new StubCatalogCacheInvalidator(), Microsoft.Extensions.Logging.Abstractions.NullLogger<SoundCloudRssMixCatalogueProvider>.Instance);
 
             // Act + Assert
-            Assert.ThrowsAsync<HttpRequestException>(async () =>
+            await Assert.ThrowsAsync<HttpRequestException>(async () =>
                 await sut.GetLatestAsync(
                     maxItems: 10,
                     cancellationToken: CancellationToken.None));
