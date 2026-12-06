@@ -146,7 +146,7 @@ namespace Changsta.Ai.Tests.Unit.Radio
         public void GetStationsAsync_supports_legacy_now_spinning_program_route()
         {
             var attributes = typeof(RadioController)
-                .GetMethod(nameof(RadioController.GetStationsAsync)) !
+                .GetMethod(nameof(RadioController.GetStationsAsync))!
                 .GetCustomAttributes(typeof(HttpGetAttribute), inherit: false)
                 .Cast<HttpGetAttribute>()
                 .Select(a => a.Template)
@@ -223,12 +223,12 @@ namespace Changsta.Ai.Tests.Unit.Radio
 
             internal StubUseCase(RadioScheduleResultDto r) => _r = r;
 
-            public Task<RadioScheduleResultDto> GetAsync(CancellationToken ct) => Task.FromResult(_r);
+            public Task<RadioScheduleResultDto> GetAsync(CancellationToken cancellationToken) => Task.FromResult(_r);
         }
 
         private sealed class ThrowingUseCase : IGetRadioScheduleUseCase
         {
-            public Task<RadioScheduleResultDto> GetAsync(CancellationToken ct)
+            public Task<RadioScheduleResultDto> GetAsync(CancellationToken cancellationToken)
                 => throw new RadioStationUnavailableException("140", "No mixes found.");
         }
     }

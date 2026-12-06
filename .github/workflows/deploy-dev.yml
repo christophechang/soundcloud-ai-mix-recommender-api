@@ -18,6 +18,14 @@ jobs:
     environment: dev
 
     steps:
+      # Only the shared local actions are needed. Checkout runs first because it empties
+      # the workspace, which would remove the downloaded package.
+      - name: Check out shared actions
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+
       - name: Download artifact from CI run
         uses: actions/download-artifact@v8
         with:
@@ -34,16 +42,13 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Set App Service settings (dev)
-        uses: azure/appservice-settings@v1
+        uses: ./.github/actions/appservice-settings
         with:
           app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
-          app-settings-json: |
-            [
-              { "name": "OpenAI__ApiKey",          "value": "${{ secrets.OPENAI_API_KEY }}",          "slotSetting": false },
-              { "name": "Catalog__FlushSecret",     "value": "${{ secrets.CATALOG_FLUSH_SECRET }}",     "slotSetting": false },
-              { "name": "SoundCloud__ClientId",     "value": "${{ secrets.SOUNDCLOUD_CLIENT_ID }}",     "slotSetting": false },
-              { "name": "SoundCloud__ClientSecret", "value": "${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}", "slotSetting": false }
-            ]
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          catalog-flush-secret: ${{ secrets.CATALOG_FLUSH_SECRET }}
+          soundcloud-client-id: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}
+          soundcloud-client-secret: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
 
       - name: Deploy to Azure Web App (dev)
         uses: azure/webapps-deploy@v3

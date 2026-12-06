@@ -31,9 +31,12 @@ updates:
           - "minor"
           - "patch"
 
-  # GitHub Actions workflows.
+  # GitHub Actions workflows, plus the local composite actions they share (Dependabot only
+  # reads .github/workflows from "/", so each action directory is listed too).
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/*"
     # Same reason as the nuget block above: land on develop, not the default branch.
     target-branch: "develop"
     schedule:

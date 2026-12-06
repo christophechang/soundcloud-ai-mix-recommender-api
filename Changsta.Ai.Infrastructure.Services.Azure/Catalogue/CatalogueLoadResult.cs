@@ -9,15 +9,15 @@ namespace Changsta.Ai.Infrastructure.Services.Azure.Catalogue
     /// </summary>
     internal sealed class CatalogueLoadResult
     {
-        required public IReadOnlyList<Mix> BlobMixes { get; init; }
+        public required IReadOnlyList<Mix> BlobMixes { get; init; }
 
-        required public IReadOnlyList<Mix> RssMixes { get; init; }
+        public required IReadOnlyList<Mix> RssMixes { get; init; }
 
         public string? BlobETag { get; init; }
 
-        required public bool BlobReadSucceeded { get; init; }
+        public required bool BlobReadSucceeded { get; init; }
 
         /// <summary>True when genre normalisation rewrote at least one blob mix.</summary>
-        required public bool BlobGenresChanged { get; init; }
+        public required bool BlobGenresChanged { get; init; }
     }
 }

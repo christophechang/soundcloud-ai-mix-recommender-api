@@ -5,17 +5,17 @@ namespace Changsta.Ai.Interface.Api.ViewModels
 {
     public sealed class CompassEntry
     {
-        required public string Slug { get; init; }
+        public required string Slug { get; init; }
 
-        required public string Title { get; init; }
+        public required string Title { get; init; }
 
-        required public string Url { get; init; }
+        public required string Url { get; init; }
 
         public string? ImageUrl { get; init; }
 
-        required public string Genre { get; init; }
+        public required string Genre { get; init; }
 
-        required public string Energy { get; init; }
+        public required string Energy { get; init; }
 
         public int? Bpm { get; init; }
 
@@ -23,7 +23,7 @@ namespace Changsta.Ai.Interface.Api.ViewModels
 
         public int? BpmMax { get; init; }
 
-        required public double Warmth { get; init; }
+        public required double Warmth { get; init; }
 
         public IReadOnlyList<string> Moods { get; init; } = Array.Empty<string>();
 

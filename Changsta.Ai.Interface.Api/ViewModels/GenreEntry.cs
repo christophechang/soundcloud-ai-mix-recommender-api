@@ -2,8 +2,8 @@ namespace Changsta.Ai.Interface.Api.ViewModels
 {
     public sealed class GenreEntry
     {
-        required public string Genre { get; init; }
+        public required string Genre { get; init; }
 
-        required public ArtistEntry[] Artists { get; init; }
+        public required ArtistEntry[] Artists { get; init; }
     }
 }

@@ -4,9 +4,9 @@ namespace Changsta.Ai.Interface.Api.ViewModels
 {
     public sealed class RadioSlotVm
     {
-        required public int Hour { get; init; }
+        public required int Hour { get; init; }
 
-        required public RadioMixVm Mix { get; init; }
+        public required RadioMixVm Mix { get; init; }
 
         public bool IsCurrent { get; init; }
 

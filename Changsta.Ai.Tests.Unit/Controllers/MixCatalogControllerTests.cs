@@ -688,7 +688,7 @@ namespace Changsta.Ai.Tests.Unit.Controllers
 
         private sealed class StubDeleteMixUseCase : IDeleteMixUseCase
         {
-            public Task<bool> DeleteAsync(string id, CancellationToken cancellationToken) => Task.FromResult(false);
+            public Task<bool> DeleteAsync(string slug, CancellationToken cancellationToken) => Task.FromResult(false);
         }
 
         private sealed class StubMixCatalogueProvider : IMixCatalogueProvider

@@ -201,21 +201,21 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
                 return;
             }
 
-            Assert.That(mix.Genre, Is.EqualTo(schema.genre));
-            Assert.That(mix.Energy, Is.EqualTo(schema.energy));
+            Assert.That(mix.Genre, Is.EqualTo(schema.Genre));
+            Assert.That(mix.Energy, Is.EqualTo(schema.Energy));
 
-            if (schema.bpmMin is null && schema.bpmMax is null)
+            if (schema.BpmMin is null && schema.BpmMax is null)
             {
                 Assert.That(mix.BpmMin, Is.Null);
                 Assert.That(mix.BpmMax, Is.Null);
             }
             else
             {
-                Assert.That(mix.BpmMin, Is.EqualTo(schema.bpmMin));
-                Assert.That(mix.BpmMax, Is.EqualTo(schema.bpmMax));
+                Assert.That(mix.BpmMin, Is.EqualTo(schema.BpmMin));
+                Assert.That(mix.BpmMax, Is.EqualTo(schema.BpmMax));
             }
 
-            Assert.That(mix.Moods, Is.EqualTo(schema.moods));
+            Assert.That(mix.Moods, Is.EqualTo(schema.Moods));
         }
 
         private static ParsedSchema? TryParseSchemaFromDescription(string? description)
@@ -293,27 +293,11 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
             }
 
             return new ParsedSchema(
-                genre: genre,
-                energy: energy,
-                bpmMin: bpmMin,
-                bpmMax: bpmMax,
-                moods: moods);
-        }
-
-        private sealed record ParsedSchema(
-            string genre,
-            string energy,
-            int? bpmMin,
-            int? bpmMax,
-            IReadOnlyList<string> moods);
-
-        private sealed class StubCatalogCacheInvalidator : ICatalogCacheInvalidator
-        {
-            public int Version => 0;
-
-            public void Invalidate()
-            {
-            }
+                Genre: genre,
+                Energy: energy,
+                BpmMin: bpmMin,
+                BpmMax: bpmMax,
+                Moods: moods);
         }
 
         private static HttpClient CreateHttpClient(
@@ -336,6 +320,22 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
             });
 
             return new HttpClient(handler, disposeHandler: true);
+        }
+
+        private sealed record ParsedSchema(
+            string Genre,
+            string Energy,
+            int? BpmMin,
+            int? BpmMax,
+            IReadOnlyList<string> Moods);
+
+        private sealed class StubCatalogCacheInvalidator : ICatalogCacheInvalidator
+        {
+            public int Version => 0;
+
+            public void Invalidate()
+            {
+            }
         }
     }
 }

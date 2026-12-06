@@ -122,7 +122,7 @@ namespace Changsta.Ai.Tests.Unit.Radio
 
             internal StubUseCase(RadioScheduleResultDto result) => _result = result;
 
-            public Task<RadioScheduleResultDto> GetAsync(CancellationToken ct) => Task.FromResult(_result);
+            public Task<RadioScheduleResultDto> GetAsync(CancellationToken cancellationToken) => Task.FromResult(_result);
         }
     }
 }
