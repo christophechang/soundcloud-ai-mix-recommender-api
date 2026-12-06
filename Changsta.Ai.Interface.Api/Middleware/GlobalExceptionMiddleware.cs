@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ClientModel;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -98,17 +99,31 @@ namespace Changsta.Ai.Interface.Api.Middleware
             // only "unavailable" when the upstream is: throttled, timed out, erroring or unreachable.
             // Other statuses (a storage 403 or 404, an OpenAI 400 or 401) are our bug or misconfiguration
             // and stay 500 so they are not hidden behind a retryable status.
-            if (ex is ClientResultException clientResult && IsTransientUpstreamStatus(clientResult.Status))
-            {
-                return StatusCodes.Status503ServiceUnavailable;
-            }
-
-            if (ex is RequestFailedException requestFailed && IsTransientUpstreamStatus(requestFailed.Status))
+            if (IsTransientUpstreamFailure(ex))
             {
                 return StatusCodes.Status503ServiceUnavailable;
             }
 
             return StatusCodes.Status500InternalServerError;
+        }
+
+        private static bool IsTransientUpstreamFailure(Exception ex)
+        {
+            // When every retry fails without a response (connection refused, DNS, reset), both SDKs
+            // throw an AggregateException holding one exception per attempt rather than a single one.
+            if (ex is AggregateException aggregate)
+            {
+                return aggregate.InnerExceptions.Count > 0
+                    && aggregate.InnerExceptions.All(IsTransientUpstreamFailure);
+            }
+
+            return ex switch
+            {
+                ClientResultException clientResult => IsTransientUpstreamStatus(clientResult.Status),
+                RequestFailedException requestFailed => IsTransientUpstreamStatus(requestFailed.Status),
+                HttpRequestException or TimeoutException => true,
+                _ => false,
+            };
         }
 
         // Status 0 means no response was received (connection or transport failure).

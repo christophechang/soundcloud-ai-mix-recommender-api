@@ -81,6 +81,32 @@ namespace Changsta.Ai.Tests.Unit.Middleware
         }
 
         [Test]
+        public async Task AggregateException_of_unreachable_upstream_attempts_maps_to_503()
+        {
+            // The shape both SDKs throw once every retry fails without a response.
+            var thrown = new AggregateException(
+                new RequestFailedException(0, "connection refused"),
+                new RequestFailedException(0, "connection refused"),
+                OpenAiFailure(0));
+
+            int status = await InvokeWithException(thrown);
+
+            status.Should().Be(StatusCodes.Status503ServiceUnavailable);
+        }
+
+        [Test]
+        public async Task AggregateException_with_a_non_transient_inner_exception_maps_to_500()
+        {
+            var thrown = new AggregateException(
+                new RequestFailedException(0, "connection refused"),
+                new RequestFailedException(403, "forbidden"));
+
+            int status = await InvokeWithException(thrown);
+
+            status.Should().Be(StatusCodes.Status500InternalServerError);
+        }
+
+        [Test]
         public async Task ArgumentException_maps_to_400()
         {
             int status = await InvokeWithException(new ArgumentException("bad input"));
