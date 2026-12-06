@@ -2,6 +2,15 @@
 
 Notable changes to the SoundCloud Mix Recommender API.
 
+## v1.72
+
+### Chores
+
+- **Dependencies.** System.ServiceModel.Syndication 11.0 (RSS parsing), NUnit 5.0, NUnit3TestAdapter 6.4 and Microsoft.Extensions.Caching.Memory 10.0.15 in the Azure project, level with the rest of the solution. Two tests now await `Assert.ThrowsAsync`, as NUnit 5's analyser requires.
+- **Swashbuckle 11 and Microsoft.OpenApi 3 held until .NET 11.** Swashbuckle 11 needs Microsoft.OpenApi 3, which Microsoft.AspNetCore.OpenApi 10 does not allow, so Dependabot ignores their major updates until the .NET 11 upgrade (#220).
+
+704 tests, 0 warnings.
+
 ## v1.71
 
 ### Fixes

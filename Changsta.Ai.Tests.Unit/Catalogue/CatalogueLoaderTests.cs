@@ -92,14 +92,14 @@ namespace Changsta.Ai.Tests.Unit.Catalogue
         }
 
         [Test]
-        public void Cancellation_is_not_swallowed()
+        public async Task Cancellation_is_not_swallowed()
         {
             var loader = new CatalogueLoader(
                 new StubRssProvider(Array.Empty<Mix>()),
                 new ThrowingRepository(new OperationCanceledException()),
                 NullLogger.Instance);
 
-            Assert.ThrowsAsync<OperationCanceledException>(
+            await Assert.ThrowsAsync<OperationCanceledException>(
                 () => loader.LoadAsync(CancellationToken.None));
         }
 
